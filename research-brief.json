@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-04T15:15:11.110Z",
+  "at": "2026-12-04T16:00:29.804Z",
   "framework": "TradingAgents-style multi-agent research (free data, testnet)",
   "macro": {
     "score": 0,
     "regime": "neutral",
     "notes": [
-      "SPY -0.26% 5d, below 20-bar SMA",
-      "QQQ -0.20% 5d, below 20-bar SMA"
+      "SPY -0.33% 5d, below 20-bar SMA",
+      "QQQ -0.22% 5d, below 20-bar SMA"
     ],
     "source": "Yahoo Finance chart API (SPY/QQQ 5d/15m)"
   },
@@ -15,24 +15,24 @@
       "ticker": "AAPL",
       "equity": {
         "score": -1.5,
-        "lastPrice": 348.105,
-        "change5dPct": "-2.88",
-        "rangePositionPct": "26.0",
+        "lastPrice": 347.28,
+        "change5dPct": "-3.11",
+        "rangePositionPct": "20.1",
         "high5d": 358.44000244140625,
         "low5d": 344.4700012207031,
         "notes": [
-          "AAPL -2.88% over 5d, trading at 26% of its 5d range"
+          "AAPL -3.11% over 5d, trading at 20% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": 0.5,
-        "rsi14": "62.0",
-        "annualizedVolPct": "21.8",
-        "sma20": "346.51",
-        "sma50": "348.30",
+        "rsi14": "56.5",
+        "annualizedVolPct": "21.6",
+        "sma20": "346.73",
+        "sma50": "348.03",
         "notes": [
-          "RSI(14) 62.0, vol 22% ann., SMA20 < SMA50"
+          "RSI(14) 56.5, vol 22% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -43,24 +43,24 @@
       "ticker": "TSLA",
       "equity": {
         "score": -0.5,
-        "lastPrice": 410.284,
-        "change5dPct": "0.25",
-        "rangePositionPct": "22.3",
+        "lastPrice": 411.28,
+        "change5dPct": "0.49",
+        "rangePositionPct": "26.5",
         "high5d": 428.689208984375,
         "low5d": 405.00299072265625,
         "notes": [
-          "TSLA +0.25% over 5d, trading at 22% of its 5d range"
+          "TSLA +0.49% over 5d, trading at 27% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": -1,
-        "rsi14": "10.2",
-        "annualizedVolPct": "33.8",
-        "sma20": "423.58",
-        "sma50": "424.35",
+        "rsi14": "15.9",
+        "annualizedVolPct": "33.4",
+        "sma20": "421.14",
+        "sma50": "423.66",
         "notes": [
-          "RSI(14) 10.2, vol 34% ann., SMA20 < SMA50"
+          "RSI(14) 15.9, vol 33% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -71,24 +71,24 @@
       "ticker": "NVDA",
       "equity": {
         "score": -1.5,
-        "lastPrice": 137.68,
-        "change5dPct": "-7.41",
-        "rangePositionPct": "0.0",
+        "lastPrice": 137.21,
+        "change5dPct": "-7.73",
+        "rangePositionPct": "-0.0",
         "high5d": 159.8000030517578,
-        "low5d": 137.67999267578125,
+        "low5d": 137.2100067138672,
         "notes": [
-          "NVDA -7.41% over 5d, trading at 0% of its 5d range"
+          "NVDA -7.73% over 5d, trading at -0% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": -1,
-        "rsi14": "14.5",
-        "annualizedVolPct": "83.8",
-        "sma20": "147.76",
-        "sma50": "149.93",
+        "rsi14": "13.7",
+        "annualizedVolPct": "82.7",
+        "sma20": "145.66",
+        "sma50": "149.07",
         "notes": [
-          "RSI(14) 14.5, vol 84% ann., SMA20 < SMA50"
+          "RSI(14) 13.7, vol 83% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -99,11 +99,11 @@
   "risk": {
     "veto": false,
     "positionFraction": 0.1,
-    "closedTrades": 150,
-    "winRatePct": 26,
+    "closedTrades": 151,
+    "winRatePct": 26.5,
     "notes": [
       "high vol (xNVDA) — halve position size",
-      "closed trades: 150, win rate 26%"
+      "closed trades: 151, win rate 26%"
     ],
     "source": "activity.json + quant volatility"
   },
