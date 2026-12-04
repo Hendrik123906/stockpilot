@@ -33,6 +33,7 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 export default function Home() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [brief, setBrief] = useState<any>(null);
 
   useEffect(() => {
     let alive = true;
@@ -44,9 +45,16 @@ export default function Home() {
         if (alive) setError(e instanceof Error ? e.message.slice(0, 160) : "Failed to load on-chain data");
       }
     };
-    load();
+    const loadBrief = async () => {
+      try {
+        const r = await fetch("research-brief.json", { cache: "no-store" });
+        if (r.ok && alive) setBrief(await r.json());
+      } catch { /* brief optional */ }
+    };
+    load(); loadBrief();
     const t = setInterval(load, 30_000);
-    return () => { alive = false; clearInterval(t); };
+    const tb = setInterval(loadBrief, 60_000);
+    return () => { alive = false; clearInterval(t); clearInterval(tb); };
   }, []);
 
   const trades = data?.trades ?? [];
@@ -217,6 +225,45 @@ export default function Home() {
         )}
       </section>
 
+      {/* Multi-agent research */}
+      <section className="mt-10">
+        <h3 className="text-lg font-bold">Multi-agent research — TradingAgents-style</h3>
+        <p className="mt-1 text-sm text-white/60">
+          Four specialist agents brief the trader every cycle: Equity Research, Macro Strategy, Quant Research and Risk Analysis.
+          A buy needs a composite score ≥ 0.5 with no risk veto; position size comes from the risk agent.
+          {brief?.at ? <> Brief updated {new Date(brief.at).toLocaleString()}.</> : null}
+        </p>
+        {brief ? (
+          <div className="mt-4 space-y-3">
+            <Card>
+              <p className="font-bold">Macro Strategy — {brief.macro.regime}</p>
+              <p className="mt-1 text-sm text-white/60">{brief.macro.notes.join(" · ")}</p>
+              <p className="mt-1 text-xs text-white/40">Source: {brief.macro.source}</p>
+            </Card>
+            <div className="grid gap-3 md:grid-cols-3">
+              {Object.entries(brief.symbols).map(([symbol, s]: [string, any]) => (
+                <Card key={symbol}>
+                  <p className="font-mono font-bold">{symbol} <span className="text-white/50">({s.ticker})</span></p>
+                  <p className={`mt-1 text-sm font-semibold ${s.stance === "constructive" ? "text-emerald-300" : s.stance === "defensive" ? "text-red-300" : "text-white/70"}`}>
+                    {s.stance} · composite {s.compositeScore}
+                  </p>
+                  <p className="mt-2 text-sm text-white/60">Equity: {s.equity.notes[0]}</p>
+                  <p className="mt-1 text-sm text-white/60">Quant: {s.quant.notes[0]}</p>
+                  <p className="mt-2 text-xs text-white/40">Sources: {s.equity.source}; {s.quant.source}</p>
+                </Card>
+              ))}
+            </div>
+            <Card>
+              <p className="font-bold">Risk Analysis — {brief.risk.veto ? "VETO on new buys" : "no veto"} · position size {(brief.risk.positionFraction * 100).toFixed(0)}% of USDC</p>
+              <p className="mt-1 text-sm text-white/60">{brief.risk.notes.join(" · ")}</p>
+              <p className="mt-1 text-xs text-white/40">Source: {brief.risk.source}</p>
+            </Card>
+          </div>
+        ) : (
+          <Card className="mt-4"><p className="text-sm text-white/60">Research brief loading…</p></Card>
+        )}
+      </section>
+
       {/* How it works */}
       <section className="mt-10">
         <h3 className="text-lg font-bold">How it works</h3>
@@ -228,8 +275,8 @@ export default function Home() {
           </Card>
           <Card>
             <p className="text-2xl font-black text-blue-400">2</p>
-            <p className="mt-2 font-bold">Momentum rule decides</p>
-            <p className="mt-1 text-sm leading-relaxed text-white/60">Buy when the price is above its 1-hour moving average and rising over 15 minutes. Sell at +5% take-profit, −3% stop-loss, or when momentum reverses below the average.</p>
+            <p className="mt-2 font-bold">Research-gated momentum decides</p>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">A momentum signal (price above its 1-hour average and rising) must also pass the multi-agent research gate — composite score ≥ 0.5, no risk veto — before a buy fires. Sells trigger at +5% take-profit, −3% stop-loss, or momentum reversal.</p>
           </Card>
           <Card>
             <p className="text-2xl font-black text-blue-400">3</p>
