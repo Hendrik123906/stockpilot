@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-06T20:45:12.003Z",
+  "at": "2026-12-06T21:30:13.226Z",
   "framework": "TradingAgents-style multi-agent research (free data, testnet)",
   "macro": {
     "score": -1,
@@ -74,7 +74,7 @@
         "lastPrice": 138.81,
         "change5dPct": "-6.65",
         "rangePositionPct": "6.7",
-        "high5d": 159.8000030517578,
+        "high5d": 159.80999755859375,
         "low5d": 137.3031005859375,
         "notes": [
           "NVDA -6.65% over 5d, trading at 7% of its 5d range"
