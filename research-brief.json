@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-08T19:15:10.157Z",
+  "at": "2026-12-08T20:00:16.163Z",
   "framework": "TradingAgents-style multi-agent research (free data, testnet)",
   "macro": {
     "score": 0,
     "regime": "neutral",
     "notes": [
-      "SPY -1.89% 5d, above 20-bar SMA",
-      "QQQ -2.32% 5d, above 20-bar SMA"
+      "SPY -1.86% 5d, above 20-bar SMA",
+      "QQQ -2.36% 5d, above 20-bar SMA"
     ],
     "source": "Yahoo Finance chart API (SPY/QQQ 5d/15m)"
   },
@@ -15,24 +15,24 @@
       "ticker": "AAPL",
       "equity": {
         "score": 0.5,
-        "lastPrice": 352.69,
-        "change5dPct": "0.64",
+        "lastPrice": 352.86,
+        "change5dPct": "0.69",
         "rangePositionPct": "100.0",
-        "high5d": 352.69000244140625,
+        "high5d": 352.8599853515625,
         "low5d": 344.4700012207031,
         "notes": [
-          "AAPL +0.64% over 5d, trading at 100% of its 5d range"
+          "AAPL +0.69% over 5d, trading at 100% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": -0.5,
-        "rsi14": "77.8",
-        "annualizedVolPct": "23.1",
-        "sma20": "351.78",
-        "sma50": "349.20",
+        "rsi14": "81.8",
+        "annualizedVolPct": "22.9",
+        "sma20": "351.89",
+        "sma50": "349.67",
         "notes": [
-          "RSI(14) 77.8, vol 23% ann., SMA20 > SMA50"
+          "RSI(14) 81.8, vol 23% ann., SMA20 > SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -43,52 +43,52 @@
       "ticker": "TSLA",
       "equity": {
         "score": -1.5,
-        "lastPrice": 361.22,
-        "change5dPct": "-13.54",
-        "rangePositionPct": "7.9",
+        "lastPrice": 361.24,
+        "change5dPct": "-13.53",
+        "rangePositionPct": "8.0",
         "high5d": 428.689208984375,
         "low5d": 355.4100036621094,
         "notes": [
-          "TSLA -13.54% over 5d, trading at 8% of its 5d range"
+          "TSLA -13.53% over 5d, trading at 8% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
-        "score": -0.5,
-        "rsi14": "74.1",
-        "annualizedVolPct": "96.0",
-        "sma20": "357.95",
-        "sma50": "366.50",
+        "score": -1.5,
+        "rsi14": "80.3",
+        "annualizedVolPct": "94.9",
+        "sma20": "358.31",
+        "sma50": "363.59",
         "notes": [
-          "RSI(14) 74.1, vol 96% ann., SMA20 < SMA50"
+          "RSI(14) 80.3, vol 95% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
-      "compositeScore": -2,
+      "compositeScore": -3,
       "stance": "defensive"
     },
     "xNVDA": {
       "ticker": "NVDA",
       "equity": {
         "score": -1.5,
-        "lastPrice": 131.49,
-        "change5dPct": "-12.78",
-        "rangePositionPct": "10.5",
+        "lastPrice": 130.2,
+        "change5dPct": "-13.64",
+        "rangePositionPct": "5.2",
         "high5d": 153.25,
         "low5d": 128.9250030517578,
         "notes": [
-          "NVDA -12.78% over 5d, trading at 11% of its 5d range"
+          "NVDA -13.64% over 5d, trading at 5% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": 0.5,
-        "rsi14": "68.8",
-        "annualizedVolPct": "86.2",
-        "sma20": "130.57",
-        "sma50": "130.94",
+        "rsi14": "56.8",
+        "annualizedVolPct": "85.3",
+        "sma20": "130.47",
+        "sma50": "130.49",
         "notes": [
-          "RSI(14) 68.8, vol 86% ann., SMA20 < SMA50"
+          "RSI(14) 56.8, vol 85% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -99,11 +99,11 @@
   "risk": {
     "veto": false,
     "positionFraction": 0.1,
-    "closedTrades": 153,
-    "winRatePct": 27.5,
+    "closedTrades": 154,
+    "winRatePct": 27.3,
     "notes": [
       "high vol (xTSLA, xNVDA) — halve position size",
-      "closed trades: 153, win rate 27%"
+      "closed trades: 154, win rate 27%"
     ],
     "source": "activity.json + quant volatility"
   },
