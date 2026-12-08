@@ -1,12 +1,12 @@
 {
-  "at": "2026-12-08T14:30:08.469Z",
+  "at": "2026-12-08T15:00:12.695Z",
   "framework": "TradingAgents-style multi-agent research (free data, testnet)",
   "macro": {
     "score": 0,
     "regime": "neutral",
     "notes": [
-      "SPY -2.10% 5d, above 20-bar SMA",
-      "QQQ -2.83% 5d, above 20-bar SMA"
+      "SPY -2.09% 5d, above 20-bar SMA",
+      "QQQ -2.63% 5d, above 20-bar SMA"
     ],
     "source": "Yahoo Finance chart API (SPY/QQQ 5d/15m)"
   },
@@ -15,24 +15,24 @@
       "ticker": "AAPL",
       "equity": {
         "score": 0.5,
-        "lastPrice": 350.14,
-        "change5dPct": "-0.08",
-        "rangePositionPct": "74.0",
-        "high5d": 352.135009765625,
+        "lastPrice": 352.07,
+        "change5dPct": "0.47",
+        "rangePositionPct": "98.0",
+        "high5d": 352.2275085449219,
         "low5d": 344.4700012207031,
         "notes": [
-          "AAPL -0.08% over 5d, trading at 74% of its 5d range"
+          "AAPL +0.47% over 5d, trading at 98% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": -0.5,
-        "rsi14": "81.1",
-        "annualizedVolPct": "23.9",
-        "sma20": "347.63",
-        "sma50": "347.33",
+        "rsi14": "81.8",
+        "annualizedVolPct": "24.5",
+        "sma20": "348.28",
+        "sma50": "347.55",
         "notes": [
-          "RSI(14) 81.1, vol 24% ann., SMA20 > SMA50"
+          "RSI(14) 81.8, vol 24% ann., SMA20 > SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -43,24 +43,24 @@
       "ticker": "TSLA",
       "equity": {
         "score": -1.5,
-        "lastPrice": 359.43,
-        "change5dPct": "-13.96",
-        "rangePositionPct": "0.0",
+        "lastPrice": 356.595,
+        "change5dPct": "-14.64",
+        "rangePositionPct": "-0.0",
         "high5d": 428.689208984375,
-        "low5d": 359.42999267578125,
+        "low5d": 356.5950012207031,
         "notes": [
-          "TSLA -13.96% over 5d, trading at 0% of its 5d range"
+          "TSLA -14.64% over 5d, trading at -0% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": -1,
-        "rsi14": "31.4",
-        "annualizedVolPct": "103.8",
-        "sma20": "366.59",
-        "sma50": "387.09",
+        "rsi14": "27.5",
+        "annualizedVolPct": "102.7",
+        "sma20": "365.60",
+        "sma50": "384.95",
         "notes": [
-          "RSI(14) 31.4, vol 104% ann., SMA20 < SMA50"
+          "RSI(14) 27.5, vol 103% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
@@ -71,24 +71,24 @@
       "ticker": "NVDA",
       "equity": {
         "score": -1.5,
-        "lastPrice": 131,
-        "change5dPct": "-13.11",
-        "rangePositionPct": "8.5",
+        "lastPrice": 130.67,
+        "change5dPct": "-13.33",
+        "rangePositionPct": "7.2",
         "high5d": 153.25,
         "low5d": 128.9250030517578,
         "notes": [
-          "NVDA -13.11% over 5d, trading at 9% of its 5d range"
+          "NVDA -13.33% over 5d, trading at 7% of its 5d range"
         ],
         "source": "Yahoo Finance chart API (5d/15m)"
       },
       "quant": {
         "score": 0.5,
-        "rsi14": "60.1",
-        "annualizedVolPct": "92.8",
-        "sma20": "130.06",
-        "sma50": "133.98",
+        "rsi14": "55.1",
+        "annualizedVolPct": "92.1",
+        "sma20": "130.11",
+        "sma50": "133.72",
         "notes": [
-          "RSI(14) 60.1, vol 93% ann., SMA20 < SMA50"
+          "RSI(14) 55.1, vol 92% ann., SMA20 < SMA50"
         ],
         "source": "computed from Yahoo Finance 15m closes"
       },
